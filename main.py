@@ -40,6 +40,18 @@ def validate_entry(text):
     return text
 
 
+def normalize_entry(text):
+    """Normalize an entry before validation: strip surrounding
+    whitespace and collapse any stray runs of spaces or tabs so a
+    copy-paste slip cannot smuggle invisible padding into the
+    letter. The letter itself is a single line, so internal
+    single spaces are left untouched."""
+    if not isinstance(text, str):
+        return text
+    normalized = " ".join(text.split())
+    return normalized
+
+
 def write_entry(path, text):
     """Write the validated entry directly and make it world-readable
     so the grader can read it (mode 0644).
@@ -59,7 +71,7 @@ def write_entry(path, text):
 
 def write_letter(text=ENTRY, path=OUTPUT_PATH):
     """Validate and write one letter; return its character count."""
-    entry = validate_entry(text)
+    entry = validate_entry(normalize_entry(text))
     write_entry(path, entry)
     return len(entry)
 
